@@ -52,7 +52,7 @@ if(ANNOUNCE):
         f"{NOTICE_LIST[ntc].colours['titles']}{NOTICE_LIST[ntc].titles['full']}",
         f"{NOTICE_LIST[ntc].colours['body']} <Preview body text>\x1b[40;97m"
     ])) for ntc in NOTICE_LIST]
-    print("Disable ANNOUNCE in notice.py to stop seeing this message.")
+    print("Disable ANNOUNCE in notice.py to stop seeing this message.") # Ignore self-reference, as this message will be seen anywhere.
 _internal_list = None
 
 def gen_ntc(ntc_class, ntc_form, ntc_message, ntc_appended):

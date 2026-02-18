@@ -7,9 +7,14 @@ class Notice:
             "titles": f"\x1b[48;5;{colours['title']}m\x1b[38;5;15m",
             "body": f"\x1b[48;5;{colours["body"]}m\x1b[38;5;15m"
         }
-        inst_spacer = " " * (len("INFORMATION:") - len(titles["full"]))
+        if(type(enum) == type({})):
+            enum[self.alias] = self
+            if("longest" in enum):
+                if(len(titles["full"]) > enum["longest"]): enum["longest"] = len(titles["full"])
+            else: enum["longest"] = len(titles["full"])
+
+        inst_spacer = " " * (enum["longest"] - len(titles["full"]))
         self.titles = { "mini": f"  {titles['mini']}  ", "full": f"{inst_spacer}{titles['full']}:" }
-        if(type(enum) == type({})): enum[self.alias] = self
 
     def hydrate(self, format, data):
         return f"{self.colours['titles']}{self.titles[format]}{self.colours['body']} {data["body"]} \x1b[40;97m"
@@ -47,7 +52,7 @@ if(ANNOUNCE):
         f"{NOTICE_LIST[ntc].colours['titles']}{NOTICE_LIST[ntc].titles['full']}",
         f"{NOTICE_LIST[ntc].colours['body']} <Preview body text>\x1b[40;97m"
     ])) for ntc in NOTICE_LIST]
-    print("Disable ANNOUNCE in notice's main.py to stop seeing this message.")
+    print("Disable ANNOUNCE in notice.py to stop seeing this message.")
 _internal_list = None
 
 def gen_ntc(ntc_class, ntc_form, ntc_message, ntc_appended):
